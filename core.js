@@ -21,7 +21,8 @@ const TRIP = {
 const STEP = { breakfast: 'breakfast', quad45: 'ride', quad: 'drift', jeep: 'jeep', tent: 'tent', camel: 'g8', tea: 'tea', sheepLife: 'sheep', return: 'hero', photo: 'camera', teaBread: 'tea', life: 'tent', sheep: 'sheep', sunset: 'sunset', snorkel: 'snorkel', lunch: 'lunch', camelLife: 'g8', teaOr: 'tea', dinner: 'dinner', tanoura: 'tanoura', stars: 'stars' };
 
 /* ---------- layered scene: photo, name, then the land in front of the name ---------- */
-const scene = (id, tag = 'h2') => { const s = TRIP[id]; return `<div class="sc ${s.tone}" data-sc="${id}"><img class="pl" src="img/${s.plate}-m.webp" srcset="img/${s.plate}-m.webp 1400w, img/${s.plate}.webp 2400w" sizes="100vw" alt="" decoding="async" ${tag === 'h1' ? 'fetchpriority="high"' : 'loading="lazy"'}><${tag} class="nm"><span>${nameLines(t('t.' + id))}</span></${tag}><img class="fr" src="img/${s.plate}-front-m.webp" srcset="img/${s.plate}-front-m.webp 1400w, img/${s.plate}-front.webp 2400w" sizes="100vw" alt="" aria-hidden="true" decoding="async" ${tag === 'h1' ? '' : 'loading="lazy"'}></div>`; };
+const mid = (s, x) => s.size[0] > 2000 ? `img/${s.plate}${x}-l.webp 1920w, ` : '';
+const scene = (id, tag = 'h2') => { const s = TRIP[id]; return `<div class="sc ${s.tone}" data-sc="${id}"><img class="pl" src="img/${s.plate}-m.webp" srcset="img/${s.plate}-m.webp 1400w, ${mid(s, '')}img/${s.plate}.webp ${s.size[0]}w" sizes="100vw" alt="" decoding="async" ${tag === 'h1' ? 'fetchpriority="high"' : 'loading="lazy"'}><${tag} class="nm"><span>${nameLines(t('t.' + id))}</span></${tag}><img class="fr" src="img/${s.plate}-front-m.webp" srcset="img/${s.plate}-front-m.webp 1400w, ${mid(s, '-front')}img/${s.plate}-front.webp ${s.size[0]}w" sizes="100vw" alt="" aria-hidden="true" decoding="async" ${tag === 'h1' ? '' : 'loading="lazy"'}></div>`; };
 const nameLines = s => { const w = s.split(' '); return w.length > 1 ? `<b>${esc(w[0])}</b> <b>${esc(w.slice(1).join(' '))}</b>` : `<b>${esc(s)}</b>`; };
 /* on short windows slide the photo down so the name never touches the menu */
 const clear = (n, oy, at) => phone.matches || !n ? oy : Math.min(0, Math.max(oy, 88 + parseFloat(getComputedStyle(n).fontSize) * (lang === 'ar' ? .95 : .76) - at));
@@ -126,6 +127,8 @@ const BK = (() => {
 
 /* ---------- start ---------- */
 function draw() { text(); window.pageDraw?.(); placeAll(); $$('video[data-src]').forEach(v => vis.observe(v)); requestAnimationFrame(() => { reveals(); ScrollTrigger.refresh(); }); head(); }
+/* once the page is open, fetch the next big photos quietly so fast scrolling never meets an empty screen */
+addEventListener('load', () => setTimeout(() => $$('.stage .sc img, #nx .sc img').forEach(i => { i.fetchPriority = 'low'; i.loading = 'eager'; }), 600));
 let rw = innerWidth, rt; addEventListener('resize', () => { placeAll(); if (innerWidth !== rw) { rw = innerWidth; clearTimeout(rt); rt = setTimeout(draw, 250); } });
 DB.on(() => { text(); window.pageData?.(); if (BK.open && BK.s === 9) BK.pass(); });
 document.addEventListener('DOMContentLoaded', () => { motion(); $('#menu').inert = true; Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => { draw(); document.documentElement.classList.add('ready'); window.pageIntro?.(); }); });
