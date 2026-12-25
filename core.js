@@ -128,4 +128,4 @@ const BK = (() => {
 function draw() { text(); window.pageDraw?.(); placeAll(); $$('video[data-src]').forEach(v => vis.observe(v)); requestAnimationFrame(() => { reveals(); ScrollTrigger.refresh(); }); head(); }
 let rw = innerWidth, rt; addEventListener('resize', () => { placeAll(); if (innerWidth !== rw) { rw = innerWidth; clearTimeout(rt); rt = setTimeout(draw, 250); } });
 DB.on(() => { text(); window.pageData?.(); if (BK.open && BK.s === 9) BK.pass(); });
-document.addEventListener('DOMContentLoaded', () => { motion(); $('#menu').inert = true; Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1800))]).then(() => { draw(); document.documentElement.classList.add('ready'); window.pageIntro?.(); }); });
+document.addEventListener('DOMContentLoaded', () => { motion(); $('#menu').inert = true; Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => { draw(); document.documentElement.classList.add('ready'); window.pageIntro?.(); }); });

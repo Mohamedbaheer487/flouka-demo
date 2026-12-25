@@ -42,7 +42,7 @@ window.pageMotion = () => {
   gsap.fromTo('.film video', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.film', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('.end-i img', { yPercent: -7, scale: 1.12 }, { yPercent: 5, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.end', start: 'top bottom', end: 'bottom top', scrub: true } });
 };
-window.pageIntro = () => { if (still) return; gsap.timeline().to('.curtain', { autoAlpha: 0, duration: .8, ease: 'power2.inOut', delay: .35 }).from('.hs', { scale: 1.09, duration: 2.4, ease: 'expo.out' }, .5).from('.ha i,.hb i', { yPercent: 118, duration: 1.7, ease: 'expo.out', stagger: .16 }, .75).from('.top>*', { y: -24, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: .08, clearProps: 'all' }, 1.2).from('.hero-b>*', { y: 40, autoAlpha: 0, duration: 1.1, ease: 'power3.out', stagger: .1, clearProps: 'all' }, 1.25); };
+window.pageIntro = () => { if (still) return; gsap.timeline().to('.curtain', { autoAlpha: 0, duration: .55, ease: 'power2.inOut', delay: .05 }).from('.hs', { scale: 1.09, duration: 2.4, ease: 'expo.out' }, .1).from('.ha i,.hb i', { yPercent: 118, duration: 1.7, ease: 'expo.out', stagger: .16 }, .3).from('.top>*', { y: -24, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: .08, clearProps: 'all' }, 1.2).from('.hero-b>*', { y: 40, autoAlpha: 0, duration: 1.1, ease: 'power3.out', stagger: .1, clearProps: 'all' }, 1.25); };
 let guests = 2;
 document.addEventListener('click', e => {
   const q = s => e.target.closest(s); let x;
